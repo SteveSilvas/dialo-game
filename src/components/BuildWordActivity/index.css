@@ -24,7 +24,7 @@
 }
 
 .word-slots--wrong {
-  border-color: #a4161a;
+  border-color: var(--feedback-wrong);
 }
 
 .word-slot {
@@ -52,31 +52,7 @@
 .syllable {
   min-width: 4.5rem;
   padding: 0.75rem 1.25rem;
-  border: 2px solid var(--infantil-1);
-  border-radius: 1rem;
-  font-family: inherit;
   font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--ink);
-  background-color: var(--infantil-6);
-  cursor: pointer;
-  transition: transform 120ms ease, opacity 120ms ease;
-}
-
-.syllable:hover:not(:disabled) {
-  transform: translateY(-2px);
-}
-
-.syllable:focus-visible {
-  outline: 3px solid var(--infantil-2);
-  outline-offset: 2px;
-}
-
-.syllable--used,
-.syllable:disabled {
-  opacity: 0.35;
-  cursor: default;
-  transform: none;
 }
 
 .word-feedback {
@@ -84,7 +60,7 @@
   text-align: center;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #a4161a;
+  color: var(--feedback-wrong);
 }
 
 @media (prefers-reduced-motion: reduce) {

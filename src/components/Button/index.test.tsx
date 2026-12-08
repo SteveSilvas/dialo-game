@@ -64,4 +64,44 @@ describe('CustomButton', () => {
     const link = screen.getByRole('link', { name: 'Ir para o início' });
     expect(link).toHaveAttribute('href', '/');
   });
+
+  it('usa .btn-control por padrão, para navegação não competir com a atividade', () => {
+    render(<CustomButton text="Voltar" />);
+
+    const botao = screen.getByRole('button', { name: 'Voltar' });
+    expect(botao).toHaveClass('btn', 'btn-control');
+    expect(botao).not.toHaveClass('btn-game');
+  });
+
+  it('usa .btn-game quando a variante é game', () => {
+    render(<CustomButton text="BA" variant="game" />);
+
+    expect(screen.getByRole('button', { name: 'BA' })).toHaveClass('btn', 'btn-game');
+  });
+
+  it('usa .btn-primary para a ação de destaque da tela', () => {
+    render(<CustomButton text="VAMOS APRENDER?" variant="primary" />);
+
+    expect(screen.getByRole('button', { name: 'VAMOS APRENDER?' })).toHaveClass(
+      'btn',
+      'btn-primary',
+    );
+  });
+
+  it('aplica a variante também no link, para o estilo não depender da tag', () => {
+    render(
+      <MemoryRouter>
+        <CustomButton href="/trilha" text="Trilha" variant="game" />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole('link', { name: 'Trilha' })).toHaveClass('btn', 'btn-game');
+  });
+
+  it('mantém as classes extras junto da variante', () => {
+    render(<CustomButton text="BA" variant="game" className="syllable" />);
+
+    const botao = screen.getByRole('button', { name: 'BA' });
+    expect(botao).toHaveClass('btn', 'btn-game', 'syllable');
+  });
 });

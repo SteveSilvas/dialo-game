@@ -27,8 +27,9 @@
   outline-offset: 2px;
 }
 
-.login-form .button {
+.login-form .btn {
   margin-top: 0.75rem;
+  width: 100%;
 }
 
 .login-hint {
@@ -37,7 +38,7 @@
 }
 
 .login-error {
-  color: #a4161a;
+  color: var(--feedback-wrong);
   font-size: 0.85rem;
   font-weight: 600;
   margin: 0;

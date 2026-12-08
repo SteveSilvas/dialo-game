@@ -29,7 +29,7 @@ const ListenButton = ({ text }: ListenButtonProps) => {
   return (
     <button
       type="button"
-      className="listen-button"
+      className="btn btn-control listen-button"
       onClick={replay}
       aria-label={speechAvailable ? `Ouvir: ${text}` : 'Som indisponível neste aparelho'}
       disabled={!speechAvailable}

@@ -21,15 +21,6 @@
     text-align: center;
   }
 
-  .refresh-button {
-    margin: 0px;
-    border-radius: 100%;
-  }
-
-  .refresh-button:hover {
-    border-radius: 100%;
-  }
-
   .simbols-container {
     width: 96%;
     display: flex;
@@ -39,32 +30,15 @@
     flex-wrap: wrap;
   }
 
+  /* Só o tamanho: forma, cor, relevo e centralização vêm de `.btn .btn-game`. */
   .button-simbols {
-    box-shadow: 0.3em 0.5em 0.5em var(--infantil-1-tran);
-    border: 2px solid rgba(255, 255, 255, 0.5);
-    border-radius: 100%;
     height: 4rem;
     width: 4rem;
-    background-color: var(--infantil-1);
-    font-size: 2rem;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    cursor: pointer;
-    transition: 0.7s;
-    color: var(--ink);
   }
 
-  .button-simbols:hover {
-    box-shadow: 0.3em 0.5em 0.5em var(--infantil-1);
-    border: 3px solid rgba(255, 255, 255, 1);
-    background-color: var(--infantil-1);
-    color: var(--ink);
-  }
-
-  button:focus,
   button:focus-visible {
-    outline: 4px auto rgba(255, 255, 255, 1);
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
   }
 
   .fade-out {

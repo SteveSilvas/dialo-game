@@ -182,7 +182,7 @@ const ModuleHome = ({ moduleSlug = 'modulo-01' }: ModuleHomeProps) => {
             </BoxRow>
 
             <BoxRow justifyContent="center" width="100%" gap="1rem">
-                <Link className="button" to={TRAIL_PATH} aria-label="Voltar para a trilha">
+                <Link className="btn btn-control btn--icon" to={TRAIL_PATH} aria-label="Voltar para a trilha">
                     <TiArrowBack className="text-2xl sm:text-3xl" aria-hidden="true" />
                 </Link>
                 <CustomButton
@@ -194,13 +194,13 @@ const ModuleHome = ({ moduleSlug = 'modulo-01' }: ModuleHomeProps) => {
                         }} />}
                 />
                 {isComplete ? (
-                    <Link className="button" to={conclusionPath(slug)}>
+                    <Link className="btn btn-control" to={conclusionPath(slug)}>
                         VER CONCLUSÃO
                     </Link>
                 ) : (
                     playable &&
                     firstActivity && (
-                        <Link className="button" to={activityPath(slug, firstActivity.slug)}>
+                        <Link className="btn btn-primary" to={activityPath(slug, firstActivity.slug)}>
                             INICIAR MÓDULO
                         </Link>
                     )

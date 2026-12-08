@@ -19,12 +19,12 @@
   }
 
   .hits {
-    background-color: #1a7f37;
-    color: #ffffff;
+    background-color: var(--feedback-correct-badge);
+    color: var(--text-on-badge);
   }
 
   .errors {
-    background-color: #c1121f;
-    color: #ffffff;
+    background-color: var(--feedback-wrong-badge);
+    color: var(--text-on-badge);
   }
 }

@@ -133,7 +133,7 @@ const CompleteWordActivity = ({
         <PanelPoints hits={correct ? 1 : 0} errors={errors} rounds={attempts} />
 
         <CustomButton
-          className="refresh-button min-w-0 h-12 w-12 sm:h-16 sm:w-16"
+          className="min-w-0 h-12 w-12 sm:h-16 sm:w-16"
           onClick={restart}
           ariaLabel="Reiniciar atividade"
           leftIcon={
@@ -201,7 +201,9 @@ const CompleteWordActivity = ({
             <button
               key={option}
               type="button"
-              className={`syllable-option${correct && isAnswer ? ' syllable-option--correct' : ''}`}
+              className={`btn btn-game syllable-option${
+                correct && isAnswer ? ' syllable-option--correct btn-game--correct' : ''
+              }`}
               onClick={() => select(option)}
               // Desabilitar durante o retorno de erro, em vez de só ignorar o
               // clique, evita o botão que parece ativo e não responde — a

@@ -139,7 +139,7 @@ const SelectPictureActivity = ({
         <PanelPoints hits={correct ? 1 : 0} errors={errors} rounds={attempts} />
 
         <CustomButton
-          className="refresh-button min-w-0 h-12 w-12 sm:h-16 sm:w-16"
+          className="min-w-0 h-12 w-12 sm:h-16 sm:w-16"
           onClick={restart}
           ariaLabel="Reiniciar atividade"
           leftIcon={
@@ -176,7 +176,9 @@ const SelectPictureActivity = ({
             <button
               key={option.label}
               type="button"
-              className={`picture-option${correct && isAnswer ? ' picture-option--correct' : ''}`}
+              className={`btn btn-game picture-option${
+                correct && isAnswer ? ' picture-option--correct btn-game--correct' : ''
+              }`}
               onClick={() => select(option.label)}
               disabled={correct}
               aria-label={option.label}

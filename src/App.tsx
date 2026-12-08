@@ -56,6 +56,7 @@ function App() {
           text={primaryText}
           href={primaryHref}
           onClick={handleStartSound}
+          variant="primary"
           className="text-base sm:text-lg"
           rightIcon={
             <TiMediaPlay
@@ -75,7 +76,7 @@ function App() {
           </p>
         )}
 
-        <Link className="button" to={TRAIL_PATH}>
+        <Link className="btn btn-control" to={TRAIL_PATH}>
           VER A TRILHA
         </Link>
 

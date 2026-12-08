@@ -65,15 +65,10 @@ const Atividade05 = () => {
                 />
 
                 <CustomButton
-                    className="refresh-button min-w-0"
+                    className="min-w-0"
                     onClick={handleReset}
                     ariaLabel="Reiniciar atividade"
-                    leftIcon={
-                        <TiRefresh
-                            className="text-2xl sm:text-3xl"
-                            style={{ color: 'var(--ink)' }}
-                        />
-                    }
+                    leftIcon={<TiRefresh className="text-2xl sm:text-3xl" />}
                 />
             </div>
             <h1 className="title-ativity text-base sm:text-xl md:text-2xl">GUARDE AS LETRAS NA CAIXA</h1>

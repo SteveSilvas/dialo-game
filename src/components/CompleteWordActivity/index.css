@@ -33,7 +33,7 @@
 }
 
 .complete-word-slots--wrong {
-  border-color: #a4161a;
+  border-color: var(--feedback-wrong);
 }
 
 .complete-word-slot {
@@ -51,7 +51,7 @@
    uma sílaba de cor diferente. */
 .complete-word-slot--blank {
   border: 2px dashed var(--ink);
-  color: #6b7280;
+  color: var(--text-muted);
 }
 
 .complete-word-slot--filled {
@@ -66,7 +66,7 @@
   text-align: center;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #a4161a;
+  color: var(--feedback-wrong);
 }
 
 .syllable-options {
@@ -79,35 +79,7 @@
 .syllable-option {
   min-width: 4.5rem;
   padding: 0.75rem 1.25rem;
-  border: 2px solid var(--infantil-1);
-  border-radius: 1rem;
-  font-family: inherit;
   font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--ink);
-  background-color: var(--infantil-6);
-  cursor: pointer;
-  transition: transform 120ms ease, opacity 120ms ease;
-}
-
-.syllable-option:hover:not(:disabled) {
-  transform: translateY(-2px);
-}
-
-.syllable-option:focus-visible {
-  outline: 3px solid var(--infantil-2);
-  outline-offset: 2px;
-}
-
-.syllable-option:disabled {
-  cursor: default;
-  transform: none;
-  opacity: 0.35;
-}
-
-.syllable-option--correct:disabled {
-  opacity: 1;
-  background-color: var(--infantil-2);
 }
 
 @media (prefers-reduced-motion: reduce) {

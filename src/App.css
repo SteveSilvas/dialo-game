@@ -12,8 +12,8 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background-color: var(--infantil-3);
-    color: #213547;
+    background-color: var(--surface-page);
+    color: var(--text-strong);
   }
 
   .logo {

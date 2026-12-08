@@ -163,6 +163,32 @@ Para adicionar um tipo novo, são três passos: um parser em `activityConfig.ts`
 componente da atividade e uma entrada em `RENDERABLE_KINDS`. Enquanto o componente
 não existir, a atividade fica visível no catálogo mas não vira link.
 
+## Sistema visual
+
+A paleta e os botões seguem duas camadas: tons primitivos (`--c-blue`) alimentam
+tokens semânticos (`--action-game`), e os componentes usam só a camada semântica.
+Trocar um tom é uma linha em `src/index.css`.
+
+Há dois estilos de botão, porque o app tem duas intenções: **`.btn-game`** é a
+resposta da criança (cor cheia, relevo, parece apertável) e **`.btn-control`** é
+navegação (pastilha neutra, não compete com a atividade). `.btn-primary` é a ação
+de destaque — uma por tela.
+
+Nenhum texto é branco **sobre os pastéis**: branco sobre qualquer um deles reprova
+no WCAG AA. Texto sobre superfície colorida é sempre `--text-strong` (`#213547`),
+que passa em todos os pares. A exceção é a etiqueta pequena de acertos e erros, que
+inverte a lógica — fundo escuro (`--feedback-correct-badge`) e texto branco — porque
+em 12px o texto escuro sobre verde claro fica difícil de ler. O teste
+`src/utils/contrast.test.ts` recalcula os contrastes a cada `npm test` e falha se
+algum par cair abaixo do mínimo, incluindo os das etiquetas.
+
+Os botões todos passam pelo mesmo sistema: `CustomButton`, `ListenButton` e
+`SoundPlayer` usam `.btn` + uma variante, e cada componente guarda no próprio CSS
+só o que é específico (posição, tamanho do ícone). Um botão novo que repita
+borda, sombra e foco está fora do padrão.
+
+Tons, papéis e números medidos estão em [`docs/paleta.md`](docs/paleta.md).
+
 ## Tecnologias
 
 Front-end enxuto, focado em performance e experiência de uso, com um back-end .NET que concentra as regras que não podem ficar no cliente:
@@ -308,11 +334,13 @@ npm run lint
 npm test
 ```
 
-São 330 testes com Jest e Testing Library, cobrindo validações, sorteio, som
+São 338 testes com Jest e Testing Library, cobrindo validações, sorteio, som
 (inclusive o mudo), navegação, o fluxo completo de cada atividade (acerto, erro,
 reinício e conclusão), o parser de `configJson` (incluindo config inconsistente)
 e a integração com a API: cliente HTTP com renovação de token, contratos do
-catálogo, progresso de convidado, fim de módulo e a tela de entrada.
+catálogo, progresso de convidado, fim de módulo e a tela de entrada. O contraste
+da paleta também é testado: `src/utils/contrast.test.ts` recalcula os pares WCAG
+e falha se algum cair abaixo do mínimo.
 
 ### Rode os testes de ponta a ponta
 
@@ -639,8 +667,8 @@ estático de `public/audio/`, baixado só depois do clique em **INICIAR**.
 | Item | Antes | Depois |
 | --- | --- | --- |
 | Música de fundo | `soudMr.mp3` — 2.347.680 B (160 kbps, estéreo, 24 kHz) | Opus 653.932 B / MP3 587.396 B (mono, 40 kbps) |
-| JS | 284,62 kB (92,73 kB gzip) | 338,14 kB (108,08 kB gzip) |
-| CSS | 13,82 kB (3,52 kB gzip) | 27,74 kB (6,04 kB gzip) |
+| JS | 284,62 kB (92,73 kB gzip) | 338,10 kB (108,15 kB gzip) |
+| CSS | 13,82 kB (3,52 kB gzip) | 28,50 kB (6,32 kB gzip) |
 | Baixado na home antes do gesto | 2,24 MB de áudio | 0 B de áudio |
 
 O navegador só pede um dos dois arquivos: ~654 kB no Opus, ~587 kB no MP3.

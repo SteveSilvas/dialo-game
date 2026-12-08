@@ -36,7 +36,7 @@
   }
 
   .trail-node--locked {
-    background-color: #e7e7e7;
+    background-color: var(--surface-muted);
     border-color: rgba(33, 53, 71, 0.2);
     color: var(--ink);
     box-shadow: none;

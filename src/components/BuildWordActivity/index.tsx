@@ -138,7 +138,7 @@ const BuildWordActivity = ({
         <PanelPoints hits={placed.length} errors={errors} rounds={attempts} />
 
         <CustomButton
-          className="refresh-button min-w-0 h-12 w-12 sm:h-16 sm:w-16"
+          className="min-w-0 h-12 w-12 sm:h-16 sm:w-16"
           onClick={restart}
           ariaLabel="Reiniciar atividade"
           leftIcon={
@@ -193,7 +193,7 @@ const BuildWordActivity = ({
             <button
               key={`${syllable.text}-${syllable.index}`}
               type="button"
-              className={`syllable${used ? ' syllable--used' : ''}`}
+              className={`btn btn-game syllable${used ? ' syllable--used' : ''}`}
               onClick={() => select(position)}
               disabled={used || complete}
               aria-label={`Sílaba ${syllable.text}`}

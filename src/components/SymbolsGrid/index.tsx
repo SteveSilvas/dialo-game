@@ -61,7 +61,7 @@ const SymbolsGrid: React.FC<SymbolsGridProps> = ({
       {items.map((item, index) => (
         <button
           key={`${item}-${index}`}
-          className={`button-simbols h-10 w-10 text-2xl sm:h-14 sm:w-14 sm:text-3xl md:h-16 md:w-16 md:text-4xl ${removing?.includes(item) ? 'fade-out' : ''}`}
+          className={`btn btn-game btn--icon button-simbols h-11 w-11 text-2xl sm:h-14 sm:w-14 sm:text-3xl md:h-16 md:w-16 md:text-4xl ${removing?.includes(item) ? 'fade-out' : ''}`}
           draggable={draggable}
           onFocus={() => {
             focusedIndexRef.current = index;

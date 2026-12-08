@@ -1,34 +1,166 @@
+/*
+ * Sistema de botões.
+ *
+ * Dois estilos, porque o app tem duas intenções diferentes:
+ *
+ *   .btn-game    — a criança responde. Cor cheia, profundidade fixa, área de
+ *                  toque grande. O relevo é a affordance: parece apertável.
+ *   .btn-control — a criança navega. Fundo neutro, borda forte, pastilha. Não
+ *                  compete com o conteúdo da atividade.
+ *
+ * .btn-primary é a variação de controle para a ação principal da tela (o
+ * "VAMOS APRENDER?" da capa). Uma por tela: se todas gritam, nenhuma chama.
+ *
+ * Contraste: todo texto é `--text-strong` sobre preenchimento pastel, que
+ * passa AA em todos os pares. Medido em `docs/paleta.md`.
+ */
+
 @layer components {
-  .button {
-    max-width: 20rem;
-    min-width: 5rem;
-    border-radius: 15px;
-    border: 2px solid white;
-    box-shadow: 0.3em 0.5em 0.3em #c3c3c3;
-    background-color: var(--infantil-1);
-    color: var(--ink);
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: var(--target-min);
+    min-width: var(--target-min);
+    padding: 0.6rem 1.25rem;
+    border: 2px solid transparent;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
     text-align: center;
     text-decoration: none;
-    font: inherit;
-    font-size: 1rem;
-    margin: 4px 2px;
     cursor: pointer;
-    transition: 0.7s;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 0px 4px;
+    transition:
+      background-color 160ms ease,
+      box-shadow 160ms ease,
+      border-color 160ms ease,
+      transform 160ms ease;
   }
 
-  .button:hover {
-    border-radius: 15px;
-    box-shadow: 0.3em 0.5em 0.5em var(--infantil-4-tran);
-    background-color: var(--infantil-4);
-    color: var(--ink);
+  .btn:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
   }
 
-  .button:focus,
-  .button:focus-visible {
-    outline: 4px auto rgba(255, 255, 255, 1);
+  .btn:disabled,
+  .btn[aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  /* ---------------------------------------------------------------
+   * Jogo — resposta da atividade
+   * --------------------------------------------------------------- */
+  .btn-game {
+    border-radius: var(--radius-game);
+    border-color: var(--action-game-edge);
+    background-color: var(--action-game);
+    color: var(--text-strong);
+    box-shadow: var(--shadow-game);
+  }
+
+  .btn-game:hover:not(:disabled) {
+    background-color: var(--action-game-hover);
+  }
+
+  /* Afunda 2px: a sombra encurta junto, então o botão parece pressionado em
+     vez de só mudar de cor. */
+  .btn-game:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: var(--shadow-game-pressed);
+  }
+
+  .btn-game:disabled {
+    border-color: var(--text-muted);
+    background-color: var(--surface-muted);
+    color: var(--text-strong);
+    box-shadow: none;
+    opacity: 1;
+  }
+
+  /* Acerto: o verde de feedback, com a borda escura mantendo o relevo. */
+  .btn-game--correct,
+  .btn-game--correct:disabled {
+    border-color: var(--action-game-edge);
+    background-color: var(--feedback-correct);
+    opacity: 1;
+  }
+
+  /* ---------------------------------------------------------------
+   * Controle — navegação
+   * --------------------------------------------------------------- */
+  .btn-control {
+    border-radius: var(--radius-control);
+    border-color: var(--action-control-edge);
+    background-color: var(--surface-card);
+    color: var(--text-strong);
+    box-shadow: var(--shadow-control);
+  }
+
+  .btn-control:hover:not(:disabled) {
+    background-color: var(--surface-muted);
+    box-shadow: var(--shadow-control-hover);
+  }
+
+  .btn-control:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: var(--shadow-control);
+  }
+
+  .btn-control:disabled {
+    border-color: var(--text-muted);
+    background-color: var(--surface-muted);
+    color: var(--text-strong);
+    box-shadow: none;
+  }
+
+  /* ---------------------------------------------------------------
+   * Controle primário — uma ação de destaque por tela
+   * --------------------------------------------------------------- */
+  .btn-primary {
+    border-radius: var(--radius-control);
+    border-color: var(--action-primary);
+    background-color: var(--action-primary);
+    color: var(--text-strong);
+    box-shadow: var(--shadow-control);
+    font-size: 1.05rem;
+    padding: 0.75rem 1.75rem;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--action-primary-hover);
+    box-shadow: var(--shadow-control-hover);
+  }
+
+  .btn-primary:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: var(--shadow-control);
+  }
+
+  .btn-primary:disabled {
+    border-color: var(--text-muted);
+    background-color: var(--surface-muted);
+    box-shadow: none;
+  }
+
+  /* ---------------------------------------------------------------
+   * Modificadores
+   * --------------------------------------------------------------- */
+
+  /* Só ícone: círculo, sem padding horizontal que desloque o ícone. */
+  .btn--icon {
+    padding: 0;
+    border-radius: 100%;
+    aspect-ratio: 1;
+  }
+
+  .btn--icon.btn-game {
+    border-radius: 100%;
+  }
+
+  /* O rótulo pode quebrar em telas estreitas sem estourar o botão. */
+  .btn__label {
+    min-width: 0;
   }
 }

@@ -48,7 +48,7 @@ const Trilha = () => {
     <main className="page px-3 py-4 gap-3">
       <div className="header-page gap-2">
         <Link
-          className="flex-center button min-w-0 h-12 w-12 sm:h-16 sm:w-16"
+          className="btn btn-control btn--icon flex-center min-w-0 h-12 w-12 sm:h-16 sm:w-16"
           to="/"
           aria-label="Ir para o início"
         >

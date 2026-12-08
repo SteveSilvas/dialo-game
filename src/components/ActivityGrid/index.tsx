@@ -77,7 +77,7 @@ const ActivityGrid = ({
         </h1>
 
         <CustomButton
-          className="refresh-button min-w-0 h-12 w-12 sm:h-16 sm:w-16 md:h-20 md:w-20"
+          className="min-w-0 h-12 w-12 sm:h-16 sm:w-16 md:h-20 md:w-20"
           onClick={handleReset}
           ariaLabel="Reiniciar atividade"
           leftIcon={
@@ -118,6 +118,7 @@ const ActivityGrid = ({
         {moduleFinished ? (
           <CustomButton
             text="CONCLUIR MÓDULO"
+            variant="primary"
             href={conclusionPath(moduleSlug)}
             state={{ lastResult }}
             rightIcon={
@@ -130,6 +131,7 @@ const ActivityGrid = ({
           finish && (
             <CustomButton
               text="PRÓXIMA"
+              variant="primary"
               href={nextHref}
               rightIcon={
                 <TiArrowRightThick

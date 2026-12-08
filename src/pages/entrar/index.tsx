@@ -264,7 +264,7 @@ const Entrar = () => {
           </p>
         )}
 
-        <button type="submit" className="button" disabled={submitting}>
+        <button type="submit" className="btn btn-primary" disabled={submitting}>
           {submitting ? 'ENVIANDO...' : isRegister ? 'CRIAR CONTA' : 'ENTRAR'}
         </button>
       </form>

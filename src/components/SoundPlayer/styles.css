@@ -1,30 +1,13 @@
 @layer components {
+  /* Só o posicionamento: forma, cor, relevo e foco vêm de `.btn .btn-control`. */
   .button-sound {
-    margin: 0px;
-    border-radius: 100%;
+    position: absolute;
     top: 0.3rem;
     left: 0.3rem;
-    position: absolute;
-    height: 2rem;
-    width: 2rem;
-    min-width: 2rem;
-    color: var(--ink);
-    border: 2px solid var(--infantil-2-tran);
-  }
-
-  .button-sound:hover {
-    margin: 0px;
-    border-radius: 100%;
-    top: 0.3rem;
-    left: 0.3rem;
-    position: absolute;
-    height: 2rem;
-    width: 2rem;
-    min-width: 2rem;
-    background-color: var(--infantil-1);
+    margin: 0;
   }
 
   .icon-sound {
-    font-size: 2rem;
+    font-size: 1.5rem;
   }
 }

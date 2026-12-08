@@ -277,9 +277,13 @@ registram o que foi feito e o que restou de manutenção pontual.
       cada linha ganha barra e pino até as atividades. `TrailNode` cobre os três
       estados (concluído com check e estrelas, atual pulsando, bloqueado com cadeado e
       motivo em texto); `TrailActivityNode` mostra o estado por atividade. Cada nó
-      liberado é `<a href>` com `aria-label` completo, a trilha abre centralizada no
-      módulo atual e `prefers-reduced-motion` desliga a pulsação e o deslizamento.
-- [ ] Tela de conclusão de módulo (parabéns / resumo de pontos) em vez de voltar direto.
+      liberado é `<a href>` com `aria-label` completo, a trilha rola até o módulo atual
+      só quando ele está fora da vista e `prefers-reduced-motion` desliga a pulsação e
+      o deslizamento. O cartão do módulo mostra o conceito (`module.concept`) e a
+      descrição (`module.description`), para a criança saber o que se aprende ali; as
+      atividades ficam em pastilhas de duas linhas (título e estrelas empilhados) numa
+      grade de 1, 2 e 3 colunas, porque lado a lado com as estrelas o título recebia
+      42 px no celular e virava "SELEC…" em todas as pastilhas.
 - [x] Tela de conclusão de módulo (parabéns / resumo de pontos) em vez de voltar direto.
       `/modulo-01/conclusao` (e `/modulo/:slug/conclusao`) mostra estrelas do módulo,
       acertos, erros e atividades concluídas. O resumo vem do catálogo, com o resultado

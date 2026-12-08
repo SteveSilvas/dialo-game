@@ -17,7 +17,7 @@
     background-color: var(--infantil-6);
     color: var(--ink);
     text-decoration: none;
-    box-shadow: 0 0.2rem 0.35rem rgba(33, 53, 71, 0.2);
+    box-shadow: var(--shadow-control);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
@@ -40,7 +40,7 @@
   a.trail-activity:hover,
   a.trail-activity:focus-visible {
     transform: translateY(-1px);
-    box-shadow: 0 0.35rem 0.6rem rgba(33, 53, 71, 0.3);
+    box-shadow: var(--shadow-card);
     text-decoration: none;
   }
 

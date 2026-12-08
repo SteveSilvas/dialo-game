@@ -15,7 +15,7 @@
     color: var(--ink);
     text-align: left;
     text-decoration: none;
-    box-shadow: 0 0.35rem 0.6rem rgba(33, 53, 71, 0.25);
+    box-shadow: var(--shadow-card);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
@@ -47,7 +47,7 @@
 
   .trail-node--locked {
     background-color: var(--surface-muted);
-    border-color: rgba(33, 53, 71, 0.2);
+    border-color: var(--border-muted);
     color: var(--ink);
     box-shadow: none;
   }
@@ -55,7 +55,7 @@
   a.trail-node:hover,
   a.trail-node:focus-visible {
     transform: translateY(-2px);
-    box-shadow: 0 0.5rem 0.9rem rgba(33, 53, 71, 0.35);
+    box-shadow: var(--shadow-card-hover);
     text-decoration: none;
   }
 

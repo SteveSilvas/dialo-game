@@ -85,6 +85,11 @@
   --shadow-game-pressed: 0 0.1rem 0 var(--action-game-edge);
   --shadow-control: 0 0.15rem 0.4rem rgba(33, 53, 71, 0.18);
   --shadow-control-hover: 0 0.3rem 0.7rem rgba(33, 53, 71, 0.26);
+  /* Cartões da trilha: um degrau acima do controle, porque são maiores. */
+  --shadow-card: 0 0.35rem 0.6rem rgba(33, 53, 71, 0.25);
+  --shadow-card-hover: 0 0.5rem 0.9rem rgba(33, 53, 71, 0.35);
+  /* Contorno neutro para separar superfície de superfície. */
+  --border-muted: rgba(33, 53, 71, 0.2);
 
   /* Raios: jogo é chunky, controle é pastilha. */
   --radius-game: 1rem;

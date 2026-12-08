@@ -150,4 +150,17 @@ describe('TrailNode', () => {
     expect(name).toContain('Reconhecer o som inicial. Você está aqui');
     expect(name).not.toContain('..');
   });
+
+  it('sobrevive a uma API antiga, sem os campos de assunto', () => {
+    // O tipo promete `string`, mas front e API sobem separados: uma API
+    // anterior a estes campos manda `undefined`, e o `trim()` derrubaria a
+    // trilha inteira em vez de só esconder o assunto.
+    const legacy = buildModule();
+    delete (legacy as Partial<Module>).concept;
+    delete (legacy as Partial<Module>).description;
+
+    renderNode(legacy);
+
+    expect(screen.getByRole('link', { name: /Módulo 2/i })).toBeInTheDocument();
+  });
 });

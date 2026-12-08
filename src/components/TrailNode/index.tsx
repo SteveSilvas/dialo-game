@@ -44,8 +44,10 @@ const TrailNode = ({
 }: TrailNodeProps) => {
   const locked = !module.isUnlocked || module.status === 'locked';
   const meta = describeMeta(module, locked, lockedReason);
-  const concept = module.concept.trim();
-  const description = module.description.trim();
+  // Front e API sobem separados: uma API anterior a estes campos mandaria
+  // `undefined` e o `trim()` derrubaria a trilha inteira.
+  const concept = (module.concept ?? '').trim();
+  const description = (module.description ?? '').trim();
 
   // O assunto do módulo é o que diz do que a trilha trata: `concept` nomeia a
   // habilidade e `description` a explica. Sem isso o nó só repetia o título.

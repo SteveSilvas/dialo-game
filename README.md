@@ -351,7 +351,7 @@ npm run lint
 npm test
 ```
 
-São 342 testes com Jest e Testing Library, cobrindo validações, sorteio, som
+São 343 testes com Jest e Testing Library, cobrindo validações, sorteio, som
 (inclusive o mudo), navegação, o fluxo completo de cada atividade (acerto, erro,
 reinício e conclusão), o parser de `configJson` (incluindo config inconsistente)
 e a integração com a API: cliente HTTP com renovação de token, contratos do
@@ -684,7 +684,7 @@ estático de `public/audio/`, baixado só depois do clique em **INICIAR**.
 | Item | Antes | Depois |
 | --- | --- | --- |
 | Música de fundo | `soudMr.mp3` — 2.347.680 B (160 kbps, estéreo, 24 kHz) | Opus 653.932 B / MP3 587.396 B (mono, 40 kbps) |
-| JS | 284,62 kB (92,73 kB gzip) | 338,57 kB (108,32 kB gzip) |
+| JS | 284,62 kB (92,73 kB gzip) | 338,58 kB (108,33 kB gzip) |
 | CSS | 13,82 kB (3,52 kB gzip) | 29,24 kB (6,43 kB gzip) |
 | Baixado na home antes do gesto | 2,24 MB de áudio | 0 B de áudio |
 

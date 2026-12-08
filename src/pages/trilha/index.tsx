@@ -45,29 +45,31 @@ const Trilha = () => {
   const trailModules = ordered.length > 0 ? ordered : FALLBACK_MODULES;
 
   return (
-    <main className="page px-3 py-4 gap-3">
-      <div className="header-page gap-2">
-        <Link
-          className="btn btn-control btn--icon flex-center min-w-0 h-12 w-12 sm:h-16 sm:w-16"
-          to="/"
-          aria-label="Ir para o início"
-        >
-          <TiHome className="text-2xl sm:text-3xl" aria-hidden="true" />
-        </Link>
-        <h1 className="title-ativity text-base sm:text-2xl">SUA TRILHA</h1>
-      </div>
+    <main className="page justify-start px-3 py-4">
+      <div className="flex w-full max-w-5xl flex-col gap-3">
+        <div className="header-page gap-2">
+          <Link
+            className="btn btn-control btn--icon flex-center min-w-0 h-12 w-12 sm:h-16 sm:w-16"
+            to="/"
+            aria-label="Ir para o início"
+          >
+            <TiHome className="text-2xl sm:text-3xl" aria-hidden="true" />
+          </Link>
+          <h1 className="title-ativity text-base sm:text-2xl">SUA TRILHA</h1>
+        </div>
 
-      <p className="text-center text-sm sm:text-base px-2">
-        Toque no módulo para jogar as atividades dele.
-      </p>
-
-      {status === 'offline' && (
-        <p className="text-center text-sm" role="status">
-          Jogando sem conexão com o servidor: o progresso fica neste aparelho.
+        <p className="text-center text-sm sm:text-base px-2">
+          Toque no módulo para jogar as atividades dele.
         </p>
-      )}
 
-      <Trail modules={trailModules} />
+        {status === 'offline' && (
+          <p className="text-center text-sm" role="status">
+            Jogando sem conexão com o servidor: o progresso fica neste aparelho.
+          </p>
+        )}
+
+        <Trail modules={trailModules} />
+      </div>
     </main>
   );
 };

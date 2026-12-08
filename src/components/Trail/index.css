@@ -1,11 +1,9 @@
 @layer components {
-  /* Rolagem própria da trilha: o cabeçalho e o botão de voltar continuam à
-     vista enquanto a criança desce os módulos. */
+  /* A trilha cresce com o conteúdo e a página rola. Antes havia um teto de
+     78vh com `overflow-y: auto`, o que criava uma rolagem aninhada dentro de
+     outra e prendia a trilha numa faixa estreita no desktop. */
   .trail {
     width: 100%;
-    max-height: min(78vh, 46rem);
-    overflow-y: auto;
-    overscroll-behavior: contain;
     border-radius: 1rem;
     background-color: var(--infantil-3);
   }
@@ -74,31 +72,33 @@
     width: 100%;
   }
 
-  /* Duas atividades por linha no celular (título legível) e linhas livres a
-     partir de 480 px. O tronco do SVG corre na faixa à esquerda, daí o recuo. */
+  /* Uma coluna no celular: o título da atividade precisa de ~180 px para caber
+     inteiro ("SELECIONAR AS CONSOANTES"), e duas colunas em 390 px davam 42 px
+     ao texto — todas as pastilhas viravam "SELEC…". As colunas crescem com a
+     tela em vez de espremer o nome. O recuo à esquerda é a faixa do tronco. */
   .trail__branches {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.5rem;
     width: 100%;
-    max-width: 34rem;
+    max-width: 26rem;
     margin-top: 2.5rem;
-    padding-left: 1.5rem;
+    padding-left: 1.25rem;
   }
 
-  @media (min-width: 480px) {
+  @media (min-width: 560px) {
     .trail__branches {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-  }
-
-  @media (min-width: 640px) {
-    .trail__branches {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.65rem;
       max-width: 40rem;
       margin-top: 3rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .trail__branches {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: 52rem;
     }
   }
 

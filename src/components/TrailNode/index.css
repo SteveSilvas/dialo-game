@@ -3,9 +3,10 @@
     position: relative;
     z-index: 1;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 0.75rem;
-    width: min(100%, 22rem);
+    width: 100%;
+    max-width: 34rem;
     min-height: 5.5rem;
     padding: 0.75rem 1rem;
     border: 3px solid rgba(255, 255, 255, 0.9);
@@ -23,6 +24,15 @@
     .trail-node {
       min-height: 6.5rem;
       padding: 1rem 1.25rem;
+    }
+  }
+
+  /* No desktop o nó ocupa a faixa central em vez de ficar espremido em 22rem
+     com 600 px de vazio de cada lado. */
+  @media (min-width: 1024px) {
+    .trail-node {
+      max-width: 40rem;
+      padding: 1.25rem 1.75rem;
     }
   }
 
@@ -73,6 +83,7 @@
 
   .trail-node__body {
     display: flex;
+    flex: 1 1 auto;
     flex-direction: column;
     gap: 0.15rem;
     min-width: 0;
@@ -90,7 +101,44 @@
     }
   }
 
+  /* O conceito é a habilidade trabalhada ("CONSCIÊNCIA FONOLÓGICA"): fica em
+     caixa alta e espaçado para ler como etiqueta, não como frase. Sem opacidade
+     reduzida: o texto já é `--ink` sobre pastel, e clarear derrubaria o
+     contraste que o teste de paleta garante. */
+  .trail-node__concept {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  @media (min-width: 640px) {
+    .trail-node__concept {
+      font-size: 0.75rem;
+    }
+  }
+
+  /* A descrição é a frase que explica o assunto; quebra em até três linhas
+     para não esticar o nó no desktop. */
+  .trail-node__description {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 0.8rem;
+    font-weight: 500;
+    line-height: 1.35;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  @media (min-width: 640px) {
+    .trail-node__description {
+      font-size: 0.9rem;
+    }
+  }
+
   .trail-node__meta {
+    margin-top: 0.15rem;
     font-size: 0.8rem;
     font-weight: 600;
   }

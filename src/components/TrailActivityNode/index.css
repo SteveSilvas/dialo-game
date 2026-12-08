@@ -1,18 +1,19 @@
 @layer components {
-  /* Ramo de atividade: pastilha compacta para várias caberem na mesma linha,
-     como os "●  ●  ●" do mapa, e ainda assim com 44 px de altura de toque. */
+  /* Ramo de atividade: pastilha com ícone à esquerda e, à direita, o título e
+     as estrelas empilhados. O título ocupa a largura inteira da pastilha — na
+     versão de uma linha só, as três estrelas espremiam o nome a 42 px e todas
+     as atividades viravam "SELEC…". */
   .trail-activity {
     position: relative;
     z-index: 1;
     display: flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: 0.5rem;
     width: 100%;
-    max-width: 12rem;
     min-height: 2.75rem;
-    padding: 0.35rem 0.6rem;
+    padding: 0.4rem 0.7rem;
     border: 2px solid rgba(255, 255, 255, 0.9);
-    border-radius: 999px;
+    border-radius: 1rem;
     background-color: var(--infantil-6);
     color: var(--ink);
     text-decoration: none;
@@ -22,10 +23,9 @@
 
   @media (min-width: 640px) {
     .trail-activity {
-      gap: 0.5rem;
-      max-width: 14rem;
+      gap: 0.6rem;
       min-height: 3rem;
-      padding: 0.4rem 0.85rem;
+      padding: 0.5rem 0.85rem;
     }
   }
 
@@ -54,42 +54,47 @@
     flex: 0 0 auto;
     align-items: center;
     justify-content: center;
-    width: 1.5rem;
-    height: 1.5rem;
+    width: 1.75rem;
+    height: 1.75rem;
     border-radius: 100%;
     background-color: var(--infantil-6);
-    font-size: 1rem;
+    font-size: 1.1rem;
   }
 
-  .trail-activity__order {
-    flex: 0 0 auto;
-    font-size: 0.85rem;
-    font-weight: 800;
-  }
-
-  /* O título usa reticências quando falta espaço: o nome completo continua no
-     `aria-label`, e o ramo nunca empurra a linha para fora da tela. */
-  .trail-activity__title {
+  .trail-activity__body {
+    display: flex;
     flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+
+  /* Duas linhas no máximo: o nome completo continua no `aria-label`, e o
+     ramo nunca empurra a coluna para fora da tela. */
+  .trail-activity__title {
+    display: -webkit-box;
     overflow: hidden;
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     font-weight: 700;
-    line-height: 1.15;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.2;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
   }
 
   @media (min-width: 640px) {
     .trail-activity__title {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
     }
+  }
+
+  .trail-activity__order {
+    font-weight: 800;
   }
 
   .trail-activity__stars {
     display: flex;
-    flex: 0 0 auto;
     gap: 0.05rem;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     color: var(--infantil-2);
   }
 }

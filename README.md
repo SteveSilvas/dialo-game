@@ -78,6 +78,23 @@ em vez de virar link, para a criança não cair num 404. Essa checagem é deriva
 `configJson` da atividade (`src/utils/activityConfig.ts`), e não de uma lista fixa
 de módulos — a lista antiga precisava ser lembrada a cada módulo novo.
 
+### A tela de trilha
+
+Cada módulo aparece como um cartão com o título, o **conceito** que ele trabalha
+(`module.concept`, ex.: "CONSCIÊNCIA FONOLÓGICA") e uma frase dizendo o que se
+aprende ali (`module.description`). Sem esses dois campos o cartão só repetia o
+título, e a criança não tinha como saber o assunto da trilha — a API já os
+enviava, mas a tela os ignorava.
+
+As atividades do módulo ficam em pastilhas ligadas ao cartão por um caminho SVG
+desenhado a partir da posição real dos nós (`buildTrailPath`). A grade de
+pastilhas é de uma coluna no celular, duas a partir de 560 px e três a partir de
+1024 px: o título da atividade precisa de ~180 px para caber inteiro, e duas
+colunas em 390 px davam 42 px ao texto, o que transformava todas as atividades em
+"SELEC…". A trilha cresce com o conteúdo e a página rola — antes havia um teto de
+`78vh` com rolagem própria, que aninhava duas barras de rolagem e prendia a
+trilha numa faixa estreita no desktop.
+
 ## Módulos e atividades
 
 - **Módulo 01 — Reconhecer símbolos** (telas escritas à mão)
@@ -238,7 +255,7 @@ Front-end enxuto, focado em performance e experiência de uso, com um back-end .
 
 ### Para rodar o jogo (front-end)
 
-- **[Node.js](https://nodejs.org/) 26 LTS** (Lithium, hoje `26.13.1`) — Node 24 também
+- **[Node.js](https://nodejs.org/) 26 LTS** (Lithium, hoje `26.14.0`) — Node 24 também
   funciona: nenhuma dependência exige mais que 24, e o `package.json` aceita
   `^24.0.0 || >=26.0.0` (a 25, que não é LTS e já saiu de suporte, fica de fora)
 - **npm** 11+ — o npm que vem com o Node 26 já serve; o `12.x` também funciona
@@ -334,7 +351,7 @@ npm run lint
 npm test
 ```
 
-São 338 testes com Jest e Testing Library, cobrindo validações, sorteio, som
+São 342 testes com Jest e Testing Library, cobrindo validações, sorteio, som
 (inclusive o mudo), navegação, o fluxo completo de cada atividade (acerto, erro,
 reinício e conclusão), o parser de `configJson` (incluindo config inconsistente)
 e a integração com a API: cliente HTTP com renovação de token, contratos do
@@ -667,8 +684,8 @@ estático de `public/audio/`, baixado só depois do clique em **INICIAR**.
 | Item | Antes | Depois |
 | --- | --- | --- |
 | Música de fundo | `soudMr.mp3` — 2.347.680 B (160 kbps, estéreo, 24 kHz) | Opus 653.932 B / MP3 587.396 B (mono, 40 kbps) |
-| JS | 284,62 kB (92,73 kB gzip) | 338,10 kB (108,15 kB gzip) |
-| CSS | 13,82 kB (3,52 kB gzip) | 28,50 kB (6,32 kB gzip) |
+| JS | 284,62 kB (92,73 kB gzip) | 338,57 kB (108,32 kB gzip) |
+| CSS | 13,82 kB (3,52 kB gzip) | 29,14 kB (6,42 kB gzip) |
 | Baixado na home antes do gesto | 2,24 MB de áudio | 0 B de áudio |
 
 O navegador só pede um dos dois arquivos: ~654 kB no Opus, ~587 kB no MP3.
@@ -820,7 +837,7 @@ devem** ser aplicadas ainda. Cada uma tem um motivo verificado:
 | `OpenTelemetry.Exporter.Prometheus.AspNetCore` | `1.21.0-beta.1` | — | nunca houve versão estável: todas as 39 publicadas são `-alpha`, `-beta` ou `-rc`. É o pacote oficial do projeto OpenTelemetry e a alternativa seria escrever o formato Prometheus à mão |
 
 O Npgsql sobe dentro da linha 10 (`10.0.4`), assim como os patches da Microsoft
-(`10.0.15`). Node 26.13.1 é o LTS atual; o `.nvmrc`, o CI e o `Dockerfile` estão
+(`10.0.15`). Node 26.14.0 é o LTS atual; o `.nvmrc`, o CI e o `Dockerfile` estão
 na mesma versão.
 
 ## Autor

@@ -21,7 +21,7 @@ export type TrailProps = {
   moduleHref?: (module: Module) => string;
   /** Destino de uma atividade. Por padrão `activityPath(slug, activitySlug)`. */
   activityHref?: (module: Module, activitySlug: string) => string;
-  /** Centraliza o módulo atual ao abrir. */
+  /** Rola até o módulo atual ao abrir, só se ele estiver fora da vista. */
   autoScroll?: boolean;
 };
 
@@ -133,8 +133,11 @@ const Trail = ({
     const node = currentRef.current;
     if (!node || typeof node.scrollIntoView !== 'function') return;
 
+    // `nearest` só rola quando o nó está fora da vista. Com `center` a página
+    // descia de imediato e o cabeçalho e o botão de voltar saíam da tela antes
+    // de a criança ver a trilha.
     node.scrollIntoView({
-      block: 'center',
+      block: 'nearest',
       behavior: reducedMotion ? 'auto' : 'smooth',
     });
   }, [autoScroll, currentSlug, reducedMotion]);

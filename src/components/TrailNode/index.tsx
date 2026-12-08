@@ -44,7 +44,20 @@ const TrailNode = ({
 }: TrailNodeProps) => {
   const locked = !module.isUnlocked || module.status === 'locked';
   const meta = describeMeta(module, locked, lockedReason);
-  const label = `Módulo ${module.order}: ${module.title}. ${meta}. ${locked ? 'Bloqueado.' : 'Abrir módulo.'}`;
+  const concept = module.concept.trim();
+  const description = module.description.trim();
+
+  // O assunto do módulo é o que diz do que a trilha trata: `concept` nomeia a
+  // habilidade e `description` a explica. Sem isso o nó só repetia o título.
+  const label = [
+    `Módulo ${module.order}: ${module.title}.`,
+    concept && `${concept}.`,
+    description && (/[.!?]$/.test(description) ? description : `${description}.`),
+    `${meta}.`,
+    locked ? 'Bloqueado.' : 'Abrir módulo.',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   const className = [
     'trail-node',
@@ -67,6 +80,18 @@ const TrailNode = ({
         <span className="trail-node__title">
           {module.order}. {module.title.toUpperCase()}
         </span>{' '}
+
+        {concept && (
+          <>
+            <span className="trail-node__concept">{concept.toUpperCase()}</span>{' '}
+          </>
+        )}
+
+        {description && (
+          <>
+            <span className="trail-node__description">{description}</span>{' '}
+          </>
+        )}
 
         <span className="trail-node__meta" aria-hidden="true">
           {meta.toUpperCase()}

@@ -146,7 +146,7 @@ describe('Trail', () => {
 
     renderTrail({ autoScroll: true });
 
-    expect(scrollIntoView).toHaveBeenCalledWith({ block: 'center', behavior: 'smooth' });
+    expect(scrollIntoView).toHaveBeenCalledWith({ block: 'nearest', behavior: 'smooth' });
   });
 
   it('rola sem deslizamento quando o movimento reduzido está ligado', () => {
@@ -160,6 +160,6 @@ describe('Trail', () => {
 
     renderTrail({ autoScroll: true });
 
-    expect(scrollIntoView).toHaveBeenCalledWith({ block: 'center', behavior: 'auto' });
+    expect(scrollIntoView).toHaveBeenCalledWith({ block: 'nearest', behavior: 'auto' });
   });
 });

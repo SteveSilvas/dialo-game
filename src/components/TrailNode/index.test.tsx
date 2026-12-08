@@ -56,7 +56,7 @@ describe('TrailNode', () => {
     expect(link).toHaveAttribute('href', '/modulo-02');
     expect(link).toHaveAttribute('data-state', 'completed');
     expect(link).toHaveAccessibleName(
-      'Módulo 1: Sons das letras. Concluído · 4 de 15 estrelas. Abrir módulo.',
+      'Módulo 1: Sons das letras. Sons. Consciência fonológica. Concluído · 4 de 15 estrelas. Abrir módulo.',
     );
     expect(screen.getByText(/CONCLUÍDO/)).toBeInTheDocument();
   });
@@ -79,7 +79,7 @@ describe('TrailNode', () => {
     expect(link).toHaveClass('trail-node--current');
     expect(link).toHaveClass('trail-node--pulse');
     expect(link).toHaveAccessibleName(
-      'Módulo 2: Sons das letras. Você está aqui · 2 de 5 atividades concluídas · 4 de 15 estrelas. Abrir módulo.',
+      'Módulo 2: Sons das letras. Sons. Consciência fonológica. Você está aqui · 2 de 5 atividades concluídas · 4 de 15 estrelas. Abrir módulo.',
     );
     expect(container.querySelector('.trail-node__icon svg')).toBeInTheDocument();
   });
@@ -95,7 +95,7 @@ describe('TrailNode', () => {
     ).not.toBeInTheDocument();
 
     const node = screen.getByRole('group', {
-      name: /Módulo 3: Sons das letras. Conclua o módulo 2: Sons das letras. Bloqueado./,
+      name: /Módulo 3: Sons das letras\. Sons\. Consciência fonológica\. Conclua o módulo 2: Sons das letras\. Bloqueado\./,
     });
     expect(node).toHaveAttribute('aria-disabled', 'true');
     expect(node).toHaveAttribute('data-state', 'locked');
@@ -124,5 +124,30 @@ describe('TrailNode', () => {
     const link = screen.getByRole('link', { name: /Módulo 2/i });
     expect(link).toHaveClass('trail-node--current');
     expect(link).not.toHaveClass('trail-node--pulse');
+  });
+
+  it('mostra o assunto do módulo: conceito e descrição, não só o título', () => {
+    renderNode(buildModule());
+
+    // Sem isso o nó repetia o título e a criança não sabia o que se aprende.
+    expect(screen.getByText('SONS')).toBeInTheDocument();
+    expect(screen.getByText('Consciência fonológica.')).toBeInTheDocument();
+  });
+
+  it('omite conceito e descrição quando a API manda vazio', () => {
+    renderNode(buildModule({ concept: '', description: '' }));
+
+    const link = screen.getByRole('link', { name: /Módulo 2/i });
+    expect(link).toHaveAccessibleName(
+      'Módulo 2: Sons das letras. Você está aqui · 2 de 5 atividades concluídas · 4 de 15 estrelas. Abrir módulo.',
+    );
+  });
+
+  it('não duplica o ponto final da descrição no nome acessível', () => {
+    renderNode(buildModule({ description: 'Reconhecer o som inicial.' }));
+
+    const name = screen.getByRole('link', { name: /Módulo 2/i }).getAttribute('aria-label')!;
+    expect(name).toContain('Reconhecer o som inicial. Você está aqui');
+    expect(name).not.toContain('..');
   });
 });

@@ -44,22 +44,21 @@ const TrailActivityNode = ({ activity, href, position }: TrailActivityNodeProps)
         {state === 'completed' ? <TiTick /> : <TiPencil />}
       </span>
 
-      <span className="trail-activity__order" aria-hidden="true">
-        {position}
-      </span>{' '}
+      <span className="trail-activity__body">
+        <span className="trail-activity__title" aria-hidden="true">
+          <span className="trail-activity__order">{position}.</span>{' '}
+          {activity.title.toUpperCase()}
+        </span>
 
-      <span className="trail-activity__title" aria-hidden="true">
-        {activity.title.toUpperCase()}
-      </span>
-
-      <span className="trail-activity__stars" aria-hidden="true">
-        {Array.from({ length: MAX_STARS }, (_, index) =>
-          index < stars ? (
-            <TiStarFullOutline key={index} />
-          ) : (
-            <TiStarOutline key={index} />
-          ),
-        )}
+        <span className="trail-activity__stars" aria-hidden="true">
+          {Array.from({ length: MAX_STARS }, (_, index) =>
+            index < stars ? (
+              <TiStarFullOutline key={index} />
+            ) : (
+              <TiStarOutline key={index} />
+            ),
+          )}
+        </span>
       </span>
     </>
   );

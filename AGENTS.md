@@ -7,6 +7,17 @@ Contexto do repositório para agentes que trabalharem aqui.
 - Front na raiz (React 19 + Vite + TypeScript, Jest, Playwright em `e2e/`).
 - API em `apps/api` (.NET 10, solution `DialoGame.slnx`, xUnit).
 
+## Estilo e paleta
+
+- Cor nova entra em `src/index.css` como token; hex solto em CSS de componente
+  é regressão. `grep -rn "#[0-9a-f]\{3,8\}" src --include=*.css | grep -v index.css`
+  deve sair vazio.
+- Todo botão usa `.btn` + variante (`.btn-game`, `.btn-control`, `.btn-primary`).
+  O CSS do componente guarda só posição, tamanho de ícone e padding específico —
+  nunca borda, sombra ou anel de foco próprios.
+- `src/utils/contrast.test.ts` falha se um par WCAG cair abaixo do mínimo. Ao
+  criar par de cores novo, adicione-o lá.
+
 ## Comandos
 
 ```sh
